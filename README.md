@@ -1,60 +1,66 @@
 # Landing Page Project
 
-## Table of Contents
-
-- [Landing Page Project](#Landing-Page-Project)
-- [Table of Contents](#Table-of-Contents)
-- [Insulation](#Insulation)
-- [Description](#Description)
-- [Project stages](#Project-stages)
-  - [The project Architecture](#The-project-Architecture)
-    - HTML Structure
-    - Styling and Responsiveness
-  - [Landing Page Behavior](#Landing-Page-Behavior)
-    - Dynamic Navigation Bar
-    - Section Active State
-    - Smooth Scrolling using JS
-- [Author](#Author)
-- [Technologies and Dependencies used](#Technologies-used-and-Dependencies-used)
-
-## Insulation
-
-You only need a bowser to open the HTML file.
-
-## Description
-
-Create an engaging multi-section landing page with dynamic navigation. Enhance user experience by highlighting the active section and implementing smooth scrolling for seamless navigation.
+A multi-section landing page with a navigation bar that **builds itself from the page content**. Add a `<section>` and it appears in the nav automatically. The section in view and its nav link are highlighted as you scroll.
 
 ![project Image](./Img/final.jpg)
 
-## Project stages
+## Table of Contents
 
-1. HTML Structure
-   - Four sections have been added to the page.
-2. Styling
-   - Styling added successfully for active states.
-   - CSS class active state when the element is in the viewport.
-   - The active section in the Navbar is highlighted successfully .
+- [Installation](#installation)
+- [Features](#features)
+- [How it works](#how-it-works)
+- [Project structure](#project-structure)
+- [Technologies](#technologies)
+- [Credits](#credits)
+- [Author](#author)
 
-## Landing Page Behavior
+## Installation
 
-1. Dynamic Navigation Bar
-2. Section Active State
-3. Nav bar Active State
-4. Smooth Scrolling using JS
+No build step and no dependencies. Clone the repo and open `index.html` in a browser:
 
-## Technologies and Dependencies used
+```bash
+git clone https://github.com/hossam43/landing-page.git
+cd landing-page
+# open index.html, or serve it:
+npx serve .
+```
 
-1. Javascript
-2. Intersection-observer a library
-3. Css
-4. HTML
-5. Markdown
+## Features
 
-## Creadits
+1. **Dynamic navigation bar** built with JavaScript from every `<section>` on the page
+2. **Active section state**: the section in the middle of the screen gets `your-active-class`
+3. **Active nav link** highlighted in sync with the section (`aria-current` for screen readers)
+4. **Smooth scrolling** to sections, with the URL hash updated so links are shareable
+5. **Responsive burger menu** that closes after picking a link or pressing `Esc`
+6. **Nav background on scroll** and a **back-to-top button**
+7. **Accessible**: real buttons and links, alt text, visible focus outlines, and support for `prefers-reduced-motion`
 
-Landing Page Project is the first project in the Professional Front-End Web Development Nanodegree Program provided by Udacity
+## How it works
+
+| Step | Implementation |
+|---|---|
+| Build the nav | Loop over `main section`, read each section's `<h2>` (or `data-nav`), build `<li><a>` items in a `DocumentFragment` and append them once |
+| Scroll to a section | One delegated click listener on the `<ul>` that calls `scrollIntoView({ behavior: "smooth" })` |
+| Active state | An `IntersectionObserver` with `rootMargin: "-45% 0px -45% 0px"`, so a section is "active" when it crosses the middle of the viewport. This works for sections of any height. |
+
+## Project structure
+
+```
+landing-page/
+├── index.html
+├── css/styles.css
+├── js/app.js
+└── Img/
+```
+
+## Technologies
+
+HTML5, CSS3 (Flexbox, media queries), vanilla JavaScript (DOM API, IntersectionObserver) and Markdown.
+
+## Credits
+
+Landing Page is the first project in Udacity's Professional Front-End Web Development Nanodegree.
 
 ## Author
 
-Name: Hossam Ayman
+Hossam Ayman · [Portfolio](https://master--hossam-ayman.netlify.app/) · [LinkedIn](https://www.linkedin.com/in/hossam-ayman-)

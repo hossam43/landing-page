@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-    <title>Manipulating the DOM</title>
+    <title>Landing Page · Dynamic Navigation</title>
+    <meta name="description" content="Multi-section landing page with a navbar built dynamically from the page sections." />
     <!-- Load Google Fonts -->
     <link
       href="https://fonts.googleapis.com/css?family=Fira+Sans:900|Merriweather&display=swap"
@@ -27,11 +28,15 @@
         <!-- Navigation starts as empty UL that will be populated with JS -->
         <div class="icon-logo">
           <img src="./Img/logo.png" alt="logo" class="logo__img" />
-          <img
-            src="./Img/svg/Hamburger_icon1.svg"
-            alt="menue icon"
+          <button
             class="burger_icon"
-          />
+            type="button"
+            aria-label="Open menu"
+            aria-controls="navbar__list"
+            aria-expanded="false"
+          >
+            <img src="./Img/svg/Hamburger_icon1.svg" alt="" />
+          </button>
         </div>
         <ul id="navbar__list"></ul>
       </nav>
@@ -51,40 +56,35 @@
               <br />
             </p>
             <div class="call-to-action">
-              <button class="call__to__action call_to_action_fill">
+              <a href="#section4" class="call__to__action call_to_action_fill">
                 Hire Me
-              </button>
-              <button class="call__to__action call_to_action_outline">
+              </a>
+              <a href="#section1" class="call__to__action call_to_action_outline">
                 About Me
-              </button>
+              </a>
             </div>
             <div class="social-media-icons">
               <a
                 href="https://www.linkedin.com/in/hossam-ayman-"
                 target="_blank"
+                rel="noopener"
               >
-                <!-- <i class="fab fa-linkedin" style="color: #9194d7"></i> -->
-                <img src="./Img/linkedin.png" alt="" />
+                <img src="./Img/linkedin.png" alt="LinkedIn" />
               </a>
-              <a href="https://wa.me/201113210972" target="_blank">
-                <!-- <i class="fab fa-whatsapp-square" style="color: #9194d7"></i> -->
-                <img src="./Img/whatsapp.png" alt="" />
-              </a>
-              <a href="https://www.twitter.com/your-profile" target="_blank">
-                <!-- <i class="fab fa-twitter-square" style="color: #9194d7"></i> -->
-                <img src="./Img/twitter.png" alt="" />
+              <a href="https://wa.me/201113210972" target="_blank" rel="noopener">
+                <img src="./Img/whatsapp.png" alt="WhatsApp" />
               </a>
             </div>
           </div>
 
           <div class="hero__img bounce-animation">
-            <img src="./Img/hero-img1.png" alt="hero-image" />
+            <img src="./Img/hero-img1.png" alt="" />
           </div>
           <div class="new__img bounce-animation">
-            <img src="./Img/hero-img.png" alt="new-hero-image" />
+            <img src="./Img/hero-img.png" alt="" />
           </div>
           <div class="mobile__img bounce-animation">
-            <img src="./Img/mobile.png" alt="new-hero-image" />
+            <img src="./Img/mobile.png" alt="" />
           </div>
         </div>
       </header>
@@ -94,7 +94,7 @@
     The first section is set to active class by default -->
       <section id="section1" class="your-active-class">
         <div class="landing__container" id="about-section">
-          <h2>Section Title 1</h2>
+          <h2>About</h2>
           <p>
             Lorem ipsum dolor sit, amet consectetur adipisicing elit. Et, a. Ea
             commodi dicta exercitationem soluta quae maiores, error reiciendis
@@ -113,7 +113,7 @@
           </p>
         </div>
         <div class="f-s-img">
-          <img src="Img/3d.jpg" alt="" />
+          <img src="Img/3d.jpg" alt="" loading="lazy" />
         </div>
       </section>
       <section id="section2">
@@ -124,7 +124,7 @@
           />
         </div>
         <div class="landing__container">
-          <h2>Section Title 2</h2>
+          <h2>The Power of 3D</h2>
           <p>
             Unlocking the Power of 3D: With the combination of Figma, Photoshop,
             and Adobe Illustrator, I embark on a journey of creativity, crafting
@@ -145,7 +145,7 @@
       </section>
       <section id="section3">
         <div class="landing__container">
-          <h2>Section Title 3</h2>
+          <h2>Concept to Reality</h2>
           <p>
             From Concept to Reality: With the versatility of my skills and the
             power of Figma, Photoshop, and Adobe Illustrator, I can cater to a
@@ -163,16 +163,16 @@
             odio.
           </p>
           <br />
-          <div class="contact-btn" id="readMore" role="button">Read more</div>
+          <a href="#section4" class="contact-btn" id="readMore">Read more</a>
         </div>
 
         <div class="f-s-img">
-          <img src="Img/3d-isometric.jpg" alt="" />
+          <img src="Img/3d-isometric.jpg" alt="" loading="lazy" />
         </div>
       </section>
       <section id="section4">
         <div class="landing__container">
-          <h2>Section Title 4</h2>
+          <h2>Let's Work Together</h2>
           <p>
             Join me on this exhilarating creative journey, and together, we'll
             transform concepts into extraordinary 3D illustrations using the
@@ -186,17 +186,18 @@
         </div>
 
         <ul class="techs">
-          <li><img src="./Img/ps.jpg" alt="" /></li>
-          <li><img src="./Img/ai.jpg" alt="" /></li>
-          <li><img src="./Img/figma-v.png" alt="" /></li>
+          <li><img src="./Img/ps.jpg" alt="Adobe Photoshop" /></li>
+          <li><img src="./Img/ai.jpg" alt="Adobe Illustrator" /></li>
+          <li><img src="./Img/figma-v.png" alt="Figma" /></li>
         </ul>
 
-        <div class="contact-btn" role="button">Let's Talk</div>
+        <a href="https://wa.me/201113210972" target="_blank" rel="noopener" class="contact-btn">Let's Talk</a>
       </section>
     </main>
+    <button class="to-top" type="button" aria-label="Back to top">↑</button>
     <footer class="page__footer">
-      <p>&copy Udacity</p>
+      <p>&copy; Hossam Ayman · Udacity Front-End Nanodegree project</p>
     </footer>
-    <script src="js/app.js"></script>
+    <script src="js/app.js" defer></script>
   </body>
 </html>
